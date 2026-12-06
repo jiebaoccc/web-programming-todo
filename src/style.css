@@ -6,6 +6,31 @@ body {
   padding: 0 20px;
 }
 
+nav {
+  display: flex;
+  gap: 12px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 32px;
+}
+
+nav a {
+  color: #444;
+  text-decoration: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+}
+
+nav a.active {
+  background: #204ecf;
+  color: white;
+}
+
+.eyebrow { color: #5b6475; font-weight: bold; }
+.action-link { display: inline-block; margin-top: 16px; color: #204ecf; }
+main p { line-height: 1.7; }
+code { overflow-wrap: anywhere; }
+
 form {
   display: flex;
   gap: 8px;
@@ -50,3 +75,4 @@ li {
 #todo-feedback {
   color: #c0392b;
 }
+

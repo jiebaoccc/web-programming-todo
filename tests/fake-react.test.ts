@@ -79,3 +79,4 @@ describe('任务3：AI 修复代码业务验证', () => {
     expect(result).toEqual(initial);
   });
 });
+
