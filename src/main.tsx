@@ -1,6 +1,7 @@
+
 import { createRoot } from 'react-dom/client';
+import App from './App';
 import { ThemeProvider } from './ThemeContext';
-import TodoApp from './components/TodoApp';
 import './style.css';
 
 const root = document.getElementById('root');
@@ -11,6 +12,7 @@ if (!root) {
 
 createRoot(root).render(
   <ThemeProvider>
-    <TodoApp />
-  </ThemeProvider>
+    <App />
+  </ThemeProvider>,
 );
+

@@ -26,6 +26,8 @@ body {
   --button-hover: #e1e1e1;
   --completed-color: #888888;
   --feedback-color: #c0392b;
+  --link-color: #204ecf;
+  --muted-color: #5b6475;
 }
 
 .theme-dark {
@@ -38,12 +40,14 @@ body {
   --button-hover: #4b4b4b;
   --completed-color: #aaaaaa;
   --feedback-color: #ff9292;
+  --link-color: #a9c1ff;
+  --muted-color: #bac3d4;
 }
 
 main {
   max-width: 680px;
   margin: 0 auto;
-  padding: 60px 20px;
+  padding: 32px 20px 60px;
 }
 
 .app-header {
@@ -57,31 +61,6 @@ main {
 h1 {
   margin: 0;
 }
-
-nav {
-  display: flex;
-  gap: 12px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid #ddd;
-  margin-bottom: 32px;
-}
-
-nav a {
-  color: #444;
-  text-decoration: none;
-  padding: 10px 16px;
-  border-radius: 6px;
-}
-
-nav a.active {
-  background: #204ecf;
-  color: white;
-}
-
-.eyebrow { color: #5b6475; font-weight: bold; }
-.action-link { display: inline-block; margin-top: 16px; color: #204ecf; }
-main p { line-height: 1.7; }
-code { overflow-wrap: anywhere; }
 
 form {
   display: flex;
@@ -164,3 +143,48 @@ button:hover {
   }
 }
 
+.site-header {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 40px 0 24px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+nav {
+  display: flex;
+  gap: 12px;
+}
+
+nav a {
+  color: var(--text-color);
+  text-decoration: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+}
+
+nav a.active {
+  background: #204ecf;
+  color: #ffffff;
+}
+
+.eyebrow { color: var(--muted-color); font-weight: bold; }
+.action-link { display: inline-block; margin-top: 16px; color: var(--link-color); }
+main p { line-height: 1.7; }
+main > h1 { margin-bottom: 24px; }
+code { overflow-wrap: anywhere; }
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: 3px;
+}
+
+@media (max-width: 680px) {
+  .site-header { margin: 0 20px; }
+}
+
+@media (max-width: 480px) {
+  .site-header { align-items: flex-start; flex-direction: column; }
+}
