@@ -1,0 +1,6 @@
+{
+  "name": "web-programming-todo-w15",
+  "entry": "./esa/index.mjs",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run lint && npm run typecheck && npm test && npm run build:esa"
+}
