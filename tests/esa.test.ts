@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { createTodoApi, createMemoryStore, createKvStore } from '../server/todo-api.mjs';
 // @ts-expect-error The deployed edge runtime uses native JavaScript modules.
 import { createEdgeHandler } from '../esa/handler.mjs';
+// @ts-expect-error The deployed edge runtime uses native JavaScript modules.
+import { createSessionStore } from '../esa/store.mjs';
 
 function request(path: string, method = 'GET', body?: unknown) {
   return new Request('https://demo.example' + path, {
@@ -12,6 +14,37 @@ function request(path: string, method = 'GET', body?: unknown) {
 }
 
 describe('deployed API and routing', () => {
+  it('reads a fresh immutable snapshot despite a KV cache retaining old values', async () => {
+    const center = new Map<string, string>();
+    const cached = new Map<string, string>();
+    const kv = {
+      async get(key: string) {
+        if (!cached.has(key) && center.has(key)) cached.set(key, center.get(key)!);
+        return cached.has(key) ? JSON.parse(cached.get(key)!) : undefined;
+      },
+      async put(key: string, value: string) { center.set(key, value); },
+    };
+    let cookie = '';
+    const send = async (path: string, method = 'GET', body?: unknown) => {
+      const req = request(path, method, body);
+      if (cookie) req.headers.set('Cookie', cookie);
+      const store = createSessionStore(kv, req);
+      const response = await createTodoApi(store)(req);
+      if (store.cookie) cookie = store.cookie.split(';')[0];
+      return response;
+    };
+    const created = await (await send('/api/todos', 'POST', { text: '不能被旧KV缓存覆盖' })).json();
+    expect(await (await send('/api/todos')).json()).toHaveLength(4);
+    const oldCookie = cookie;
+    await send('/api/todos/4', 'PUT', { ...created, completed: true });
+    expect(cookie).not.toBe(oldCookie);
+    expect((await (await send('/api/todos?filter=completed')).json()).at(-1).id).toBe(4);
+    await send('/api/todos/4', 'DELETE');
+    expect(await (await send('/api/todos')).json()).toHaveLength(3);
+    const freshVisitor = createTodoApi(createSessionStore(kv, request('/api/todos')));
+    expect(await (await freshVisitor(request('/api/todos'))).json()).toHaveLength(3);
+  });
+
   it('creates, reads, filters, updates, counts and deletes through the actual handler', async () => {
     const api = createTodoApi(createMemoryStore());
     const created = await api(request('/api/todos', 'POST', { text: '  演示任务  ' }));
