@@ -188,3 +188,10 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 @media (max-width: 480px) {
   .site-header { align-items: flex-start; flex-direction: column; }
 }
+
+.stats-panel { border: 1px solid var(--border-color); border-radius: 8px; padding: 12px 20px; margin-bottom: 28px; }
+h2 { font-size: 1.15rem; }
+.filter-bar { display: flex; gap: 8px; margin-bottom: 16px; }
+.filter-bar [aria-pressed="true"] { background: #204ecf; color: white; }
+button:disabled { cursor: wait; opacity: 0.65; }
+[role="alert"] { color: var(--feedback-color); }

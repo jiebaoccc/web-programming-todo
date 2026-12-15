@@ -1,21 +1,23 @@
 
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 
 interface TodoFormProps {
-  onAdd: (text: string) => boolean;
+  onAdd: (text: string) => boolean | Promise<boolean>;
+  submitting?: boolean;
 }
 
-export default function TodoForm({ onAdd }: TodoFormProps) {
+export default function TodoForm({ onAdd, submitting = false }: TodoFormProps) {
   const [text, setText] = useState('');
+  const busy = useRef(false);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    const added = onAdd(text);
-
-    if (added) {
-      setText('');
-    }
+    if (busy.current || submitting) return;
+    busy.current = true;
+    try {
+      if (await onAdd(text)) setText('');
+    } finally { busy.current = false; }
   }
 
   return (
@@ -25,10 +27,12 @@ export default function TodoForm({ onAdd }: TodoFormProps) {
         value={text}
         onChange={event => setText(event.target.value)}
         placeholder="输入待办事项"
+        aria-label="输入待办事项"
+        disabled={submitting}
         maxLength={120}
       />
 
-      <button type="submit">添加</button>
+      <button type="submit" disabled={submitting}>{submitting ? '添加中…' : '添加'}</button>
     </form>
   );
 }

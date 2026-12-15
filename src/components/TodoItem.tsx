@@ -5,9 +5,10 @@ export interface TodoItemProps {
   todo: Todo;
   onToggle: (id: number) => void;
   onDelete: (id: number) => void;
+  pending?: 'update' | 'delete' | undefined;
 }
 
-export default function TodoItem({ todo, onToggle, onDelete }: TodoItemProps) {
+export default function TodoItem({ todo, onToggle, onDelete, pending }: TodoItemProps) {
   const { theme } = useTheme();
 
   const className = ['todo-item', todo.completed ? 'done' : '', `todo-item-${theme}`]
@@ -16,17 +17,18 @@ export default function TodoItem({ todo, onToggle, onDelete }: TodoItemProps) {
 
   return (
     <li className={className}>
-      <button type="button" className="todo-text" onClick={() => onToggle(todo.id)}>
-        {todo.text}
+      <button type="button" className="todo-text" disabled={!!pending} aria-pressed={todo.completed} onClick={() => onToggle(todo.id)}>
+        {todo.text}{pending === 'update' && '（更新中…）'}
       </button>
 
       <button
         type="button"
         className="delete-btn"
+        disabled={!!pending}
         onClick={() => onDelete(todo.id)}
         aria-label={'删除待办：' + todo.text}
       >
-        删除
+        {pending === 'delete' ? '删除中…' : '删除'}
       </button>
     </li>
   );

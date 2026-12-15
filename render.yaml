@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: web-programming-todo-w15
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run lint && npm run typecheck && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: VITE_API_URL
+        value: /api
